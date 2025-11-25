@@ -1,0 +1,35 @@
+# Binaries and build artifacts
+/bin/
+/build/
+/dist/
+/out/
+
+# Go build cache and executables
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+
+# Dependency/vendor directories (if ever used)
+/vendor/
+
+# SQLite database files
+/data/*.db
+/data/*.db-shm
+/data/*.db-wal
+
+# Logs
+*.log
+
+# Local configuration overrides
+/config/local.yaml
+
+# IDE/editor noise
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
