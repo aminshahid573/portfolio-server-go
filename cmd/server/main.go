@@ -119,6 +119,7 @@ func setupRouter(cfg *config.Config, postHandler *handler.PostHandler, logger *l
 	mux := http.NewServeMux()
 
 	logMiddleware := middleware.Logging(logger)
+	corsMiddleware := middleware.CORS
 
 	// Health check
 	mux.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
@@ -134,6 +135,7 @@ func setupRouter(cfg *config.Config, postHandler *handler.PostHandler, logger *l
 	// Public API routes - no authentication
 	mux.Handle("/api/posts", middleware.Chain(
 		http.HandlerFunc(postHandler.ListPosts),
+		corsMiddleware,
 		logMiddleware,
 	))
 	mux.Handle("/api/posts/", middleware.Chain(
@@ -145,6 +147,7 @@ func setupRouter(cfg *config.Config, postHandler *handler.PostHandler, logger *l
 			}
 			http.NotFound(w, r)
 		}),
+		corsMiddleware,
 		logMiddleware,
 	))
 
@@ -158,6 +161,7 @@ func setupRouter(cfg *config.Config, postHandler *handler.PostHandler, logger *l
 
 	mux.Handle("/api/admin/posts", middleware.Chain(
 		http.HandlerFunc(postHandler.CreatePost),
+		corsMiddleware,
 		logMiddleware,
 		adminAuth,
 	))
@@ -174,6 +178,7 @@ func setupRouter(cfg *config.Config, postHandler *handler.PostHandler, logger *l
 				http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
 			}
 		}),
+		corsMiddleware,
 		logMiddleware,
 		adminAuth,
 	))
